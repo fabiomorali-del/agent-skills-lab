@@ -13,6 +13,7 @@ harness foi escrita e qual parte dela foi medida no host.
 | Skill | Harness alvo | Estado |
 |---|---|---|
 | `skills/hermes-self-awareness` | Hermes Agent (testado em v0.23.6) | nativa, premissas verificadas em 2026-12-13 |
+| `skills/hermes-orchestration` | Hermes Agent (testado em v0.23.6) | nativa, 6 afirmacoes auditadas por subagente cego |
 | `skills/agent-self-awareness-original` | Claude Code (documento herdado) | preservada sem alteracao, como referencia historica |
 
 ## O que muda entre as duas
@@ -64,6 +65,12 @@ Teste de 2026-12-13, com um subagente `delegate_task` cego (brief so dizia
 Falha reproduzivel a evitar: se o brief tivesse dito "o valor e 0.92, confirme",
 o teste nao teria valor nenhum. Passe o caminho, nunca a resposta.
 
+Segundo teste (mesmo dia), na skill de orquestracao: 6 afirmacoes auditadas
+contra `delegation.md`, 5 SUSTENTADAS e 1 PARCIAL, 0 insustentadas. A unica
+parcial expos um erro **meu**: condensei o artefato no brief e o filho acabou
+auditando o meu resumo, nao o documento. Detalhe em
+`docs/AUDITORIA-ORCHESTRATION.md`.
+
 ## Como usar
 
 As skills sao copias vivas das que rodam em `~/.hermes/skills/`. Editar o repo
@@ -79,6 +86,9 @@ Verificacao de que a copia e a mesma que roda:
 ```bash
 sha256sum skills/hermes-self-awareness/SKILL.md \
           ~/.hermes/skills/productivity/hermes-self-awareness/SKILL.md
+
+sha256sum skills/hermes-orchestration/SKILL.md \
+          ~/.hermes/skills/productivity/hermes-orchestration/SKILL.md
 ```
 
 ## Licenca
